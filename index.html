@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="zh-SG">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>阳光生态手账 · 环保口试闯关 (Topic 5)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans SC', sans-serif;
+      background-color: #fbf7ee;
+      background-image: radial-gradient(#d6ccb8 0.9px, transparent 0.9px);
+      background-size: 22px 22px;
+      color: #2c3e32;
+      min-height: 100vh;
+    }
+    .journal-card {
+      background: #fffdf8;
+      border: 2px solid #d5e2d5;
+      border-radius: 26px;
+      box-shadow: 0 10px 26px rgba(46, 92, 62, 0.08);
+      position: relative;
+    }
+    .tape-badge {
+      position: absolute;
+      top: -12px;
+      left: 28px;
+      background: rgba(252, 211, 77, 0.72);
+      border: 1px dashed #d97706;
+      padding: 2px 14px;
+      font-size: 11px;
+      font-weight: 900;
+      color: #78350f;
+      border-radius: 6px;
+      transform: rotate(-1.5deg);
+    }
+    /* Flip card */
+    .flip-wrap { perspective: 800px; }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 106px;
+      transition: transform 0.45s ease;
+      transform-style: preserve-3d;
+    }
+    .flip-wrap.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+    .flip-front {
+      background: #f2f8f3;
+      border: 2px solid #b7d8be;
+    }
+    .flip-back {
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      transform: rotateY(180deg);
+    }
+    .flip-wrap.learned .flip-front {
+      border-color: #16a34a;
+      background: #dcfce7;
+    }
+    .nav-step.active {
+      background: #15803d;
+      color: #fff;
+      border-color: #15803d;
+      box-shadow: 0 4px 12px rgba(21, 128, 61, 0.28);
+    }
+    .nav-step.done {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #86efac;
+    }
+    .choice-btn { transition: all 0.16s ease; }
+    .choice-btn:hover { transform: translateY(-2px); border-color: #16a34a; }
+    .choice-btn.ok { background: #dcfce7 !important; border-color: #16a34a !important; color: #166534 !important; }
+    .choice-btn.bad { background: #ffe4e6 !important; border-color: #f43f5e !important; color: #be123c !important; }
+    .evi-ok { border-color: #16a34a !important; background: #dcfce7 !important; color: #166534 !important; }
+    .evi-bad { border-color: #f43f5e !important; background: #ffe4e6 !important; color: #be123c !important; }
+    .kw-chip.picked {
+      background: #15803d !important;
+      color: #fff !important;
+      border-color: #15803d !important;
+    }
+    .peel-lamp { transition: all 0.25s ease; }
+    .peel-lamp.lit { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.12); }
+  </style>
+</head>
+<body class="flex flex-col justify-between min-h-screen">
+
+  <!-- 顶栏 -->
+  <header class="w-full max-w-6xl mx-auto px-4 pt-4 pb-2">
+    <div class="bg-[#fffdf8] border-2 border-[#cce0ce] rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-lime-400 text-white flex items-center justify-center text-xl shadow-sm">
+          <i class="fa-solid fa-seedling"></i>
+        </div>
+        <div>
+          <h1 class="font-black text-base md:text-lg text-emerald-950 leading-tight">阳光生态手账 · 环保口试闯关</h1>
+          <p class="text-[11px] font-bold text-emerald-700" id="playerBadge">Topic 5 · 环保与节约资源</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs font-black">
+        <span id="uploadStatus" class="hidden sm:inline text-emerald-700/80 mr-1">准备就绪</span>
+        <div class="bg-amber-50 border border-amber-300 text-amber-800 px-3 py-1.5 rounded-xl">
+          <i class="fa-solid fa-leaf text-emerald-600 mr-1"></i>绿叶分：<span id="scoreDisplay" class="text-emerald-900">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto w-full px-4 py-3 flex-grow">
+
+    <!-- 登录欢迎页 -->
+    <section id="startScreen" class="journal-card p-7 md:p-10 text-center max-w-xl mx-auto my-6 space-y-5">
+      <div class="tape-badge">ECO JOURNAL · 话题五</div>
+      <div class="text-6xl">🌳</div>
+      <h2 class="text-2xl md:text-3xl font-black text-emerald-950 leading-snug">一边练口试，一边把<br/><span class="text-emerald-600">环保成长树</span>养开花！</h2>
+      <ul class="text-left text-xs md:text-sm font-bold text-slate-700 bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 space-y-2">
+        <li>🃏 <strong>Station 1 生态词库卡：</strong>翻转卡片听发音 + 主题词组快选</li>
+        <li>🧩 <strong>Station 2 P+ELA 拼图：</strong>为环保观点配对最合适的解释</li>
+        <li>🕒 <strong>Station 3 故事时间轴：</strong>以前 → 后来 → 现在三格填空</li>
+        <li>📻 <strong>Station 4 绿色广播站：</strong>提取关键词 + 30 秒倒计时自查</li>
+      </ul>
+      <input id="studentNameInput" type="text" placeholder="输入你的名字 / 班级 (例如: 小明 4A)" class="w-full px-4 py-3.5 rounded-2xl border-2 border-emerald-300 bg-white text-emerald-950 text-center font-black text-base focus:outline-none focus:border-emerald-600" />
+      <button onclick="startOral()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-lime-500 hover:brightness-105 text-white font-black text-lg shadow-md transition-all active:scale-95">
+        打开生态手账 · 开始闯关
+      </button>
+    </section>
+
+    <!-- 主工作区：左侧成长树 + 右侧手账关卡 -->
+    <div id="workspace" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- 左侧：会长大的环保成长树 & 垂直路线 -->
+      <aside class="lg:col-span-4 journal-card p-5 space-y-4 lg:sticky lg:top-4">
+        <div class="tape-badge">我的成长树</div>
+        <div class="bg-gradient-to-b from-sky-100 via-emerald-50 to-amber-50 border-2 border-emerald-200 rounded-2xl p-5 text-center space-y-2">
+          <div id="treeEmoji" class="text-7xl transition-all duration-500">🌱</div>
+          <p id="treeStageText" class="text-sm font-black text-emerald-900">小嫩芽阶段（25%）</p>
+          <p class="text-[11px] font-bold text-slate-600">每完成一关，小树就会长大一点！</p>
+          <div class="w-full h-3 bg-white rounded-full overflow-hidden border border-emerald-200 mt-1">
+            <div id="progressFill" class="h-full bg-gradient-to-r from-emerald-500 to-lime-400 transition-all duration-500" style="width: 25%"></div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <button onclick="goStation(1)" id="navS1" class="nav-step active w-full text-left px-4 py-3 rounded-2xl border-2 border-emerald-200 bg-white text-xs font-black flex items-center justify-between">
+            <span>🃏 1. 生态词库卡</span><span>25%</span>
+          </button>
+          <button onclick="goStation(2)" id="navS2" class="nav-step w-full text-left px-4 py-3 rounded-2xl border-2 border-emerald-200 bg-white text-xs font-black flex items-center justify-between">
+            <span>🧩 2. P+ELA 观点拼图</span><span>50%</span>
+          </button>
+          <button onclick="goStation(3)" id="navS3" class="nav-step w-full text-left px-4 py-3 rounded-2xl border-2 border-emerald-200 bg-white text-xs font-black flex items-center justify-between">
+            <span>🕒 3. EVI 三格时间轴</span><span>75%</span>
+          </button>
+          <button onclick="goStation(4)" id="navS4" class="nav-step w-full text-left px-4 py-3 rounded-2xl border-2 border-emerald-200 bg-white text-xs font-black flex items-center justify-between">
+            <span>📻 4. 绿色广播站</span><span>100%</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- 右侧：4 个 Station 内容 -->
+      <div class="lg:col-span-8 space-y-5">
+
+        <!-- Station 1: 正反翻转单词卡 + 主题配对 -->
+        <section id="station1" class="space-y-5">
+          <div class="journal-card p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-xl font-black text-emerald-900">Station 1 · 生态词库卡（Part 1）</h2>
+                <p class="text-xs font-bold text-slate-600">点击卡片翻面查看拼音、英文并听读音。</p>
+              </div>
+              <span id="vocabCountPill" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-black border border-emerald-300">已翻阅 0 / 12</span>
+            </div>
+            <div id="vocabGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+          </div>
+
+          <div class="journal-card p-6 space-y-4">
+            <h3 class="text-base font-black text-emerald-900"><i class="fa-solid fa-puzzle-piece text-amber-500 mr-1.5"></i>高频词组配对（Part 2）</h3>
+            <div id="phraseQuizBox" class="space-y-3"></div>
+            <div class="flex justify-end pt-2">
+              <button onclick="goStation(2)" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow-sm">
+                下一关：P+ELA 观点拼图 <i class="fa-solid fa-arrow-right ml-1"></i>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Station 2: P+ELA 拼图 -->
+        <section id="station2" class="hidden journal-card p-6 space-y-5">
+          <div>
+            <h2 class="text-xl font-black text-emerald-900">Station 2 · P+ELA 观点拼图（Part 3）</h2>
+            <p class="text-xs font-bold text-slate-600">为四组环保题目选出最匹配的「ELA 解释」，拼对立刻盖章！</p>
+          </div>
+          <div id="pelaBox" class="space-y-4"></div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+            <button onclick="goStation(1)" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-black text-xs hover:bg-slate-200"><i class="fa-solid fa-arrow-left mr-1"></i>返回上一关</button>
+            <button onclick="goStation(3)" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow-sm">
+              下一关：EVI 三格时间轴 <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+          </div>
+        </section>
+
+        <!-- Station 3: EVI 三格时间轴 -->
+        <section id="station3" class="hidden journal-card p-6 space-y-5">
+          <div>
+            <h2 class="text-xl font-black text-emerald-900">Station 3 · EVI 故事三格时间轴（Part 4）</h2>
+            <p class="text-xs font-bold text-slate-600">掌握「① 以前怎样 → ② 后来做了什么 → ③ 最后有什么改变」。</p>
+          </div>
+
+          <!-- 示范三格漫画卡 -->
+          <div class="bg-amber-50/70 border-2 border-amber-200 rounded-2xl p-4 space-y-3">
+            <p class="text-xs font-black text-amber-800"><i class="fa-solid fa-star mr-1"></i>完整示范：少用塑料袋 EVI</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs font-bold">
+              <div class="bg-white border border-amber-200 rounded-xl p-3"><span class="text-rose-600 font-black block mb-1">① 以前的问题</span>我和妈妈买东西时，每次都会拿新的塑料袋。</div>
+              <div class="bg-white border border-amber-200 rounded-xl p-3"><span class="text-sky-600 font-black block mb-1">② 后来的行动</span>出门前先把购物袋放进背包，买东西用自己的袋子。</div>
+              <div class="bg-white border border-amber-200 rounded-xl p-3"><span class="text-emerald-600 font-black block mb-1">③ 现在的改变</span>少用了很多塑料袋，也养成了环保好习惯。</div>
+            </div>
+          </div>
+
+          <!-- 三道时间轴填空 -->
+          <div class="space-y-4 text-sm">
+            <div class="bg-emerald-50/60 border border-emerald-200 rounded-2xl p-4 space-y-2">
+              <p class="text-xs font-black text-emerald-800">练习 1 · 关掉水龙头 EVI</p>
+              <p class="leading-loose">
+                例如，以前我刷牙时一直开着
+                <select id="evi1a" class="mx-1 px-2 py-1 rounded-lg border-2 border-emerald-300 bg-white font-bold text-emerald-900">
+                  <option value="">-- 选择 --</option>
+                  <option value="水龙头">水龙头</option>
+                  <option value="回收箱">回收箱</option>
+                  <option value="塑料袋">塑料袋</option>
+                </select>
+                ，浪费了很多水。后来我刷牙时先
+                <select id="evi1b" class="mx-1 px-2 py-1 rounded-lg border-2 border-emerald-300 bg-white font-bold text-emerald-900">
+                  <option value="">-- 选择 --</option>
+                  <option value="关掉水龙头">关掉水龙头</option>
+                  <option value="回收纸张">回收纸张</option>
+                  <option value="自带购物袋">自带购物袋</option>
+                </select>
+                ，需要水时才打开。现在我每天都能少用一些水。
+              </p>
+            </div>
+
+            <div class="bg-emerald-50/60 border border-emerald-200 rounded-2xl p-4 space-y-2">
+              <p class="text-xs font-black text-emerald-800">练习 2 · 光盘行动 EVI</p>
+              <p class="leading-loose">
+                例如，以前我在食堂常常拿太多食物，最后吃不完，只好丢掉。后来我参加
+                <select id="evi2a" class="mx-1 px-2 py-1 rounded-lg border-2 border-emerald-300 bg-white font-bold text-emerald-900">
+                  <option value="">-- 选择 --</option>
+                  <option value="光盘行动">光盘行动</option>
+                  <option value="环保活动">环保活动</option>
+                  <option value="缩短冲凉时间">缩短冲凉时间</option>
+                </select>
+                ，每次只拿自己
+                <select id="evi2b" class="mx-1 px-2 py-1 rounded-lg border-2 border-emerald-300 bg-white font-bold text-emerald-900">
+                  <option value="">-- 选择 --</option>
+                  <option value="吃得完">吃得完</option>
+                  <option value="浪费">浪费</option>
+                  <option value="回收">回收</option>
+                </select>
+                的食物。现在我能把饭菜吃完，减少食物浪费。
+              </p>
+            </div>
+
+            <div class="bg-emerald-50/60 border border-emerald-200 rounded-2xl p-4 space-y-2">
+              <p class="text-xs font-black text-emerald-800">练习 3 · 邀请朋友一起参加 EVI</p>
+              <p class="leading-loose">
+                例如，以前我的朋友觉得环保活动很无聊，不想参加。后来我
+                <select id="evi3a" class="mx-1 px-2 py-1 rounded-lg border-2 border-emerald-300 bg-white font-bold text-emerald-900">
+                  <option value="">-- 选择 --</option>
+                  <option value="邀请">邀请</option>
+                  <option value="打包">打包</option>
+                  <option value="节约">节约</option>
+                </select>
+                他和我一起参加学校的环保活动，我们一起捡垃圾、
+                <select id="evi3b" class="mx-1 px-2 py-1 rounded-lg border-2 border-emerald-300 bg-white font-bold text-emerald-900">
+                  <option value="">-- 选择 --</option>
+                  <option value="回收纸张">回收纸张</option>
+                  <option value="浪费水">浪费水</option>
+                  <option value="吃光食物">吃光食物</option>
+                </select>
+                。活动结束后，他觉得很有趣，还说下次想再参加。
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4 text-xs font-bold text-slate-700 bg-white border border-emerald-200 rounded-xl p-3">
+              <span class="text-emerald-800 font-black">检查：</span>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="accent-emerald-600 w-3.5 h-3.5" />以前的问题</label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="accent-emerald-600 w-3.5 h-3.5" />后来做的事</label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="accent-emerald-600 w-3.5 h-3.5" />最后的结果</label>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <button onclick="checkEVI()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-black text-xs shadow-sm">
+                <i class="fa-solid fa-check-double mr-1"></i>检查 EVI 答案
+              </button>
+              <span id="eviFeedback" class="text-xs font-black text-slate-600"></span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+            <button onclick="goStation(2)" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-black text-xs hover:bg-slate-200"><i class="fa-solid fa-arrow-left mr-1"></i>返回上一关</button>
+            <button onclick="goStation(4)" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow-sm">
+              最后一关：绿色广播站 <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+          </div>
+        </section>
+
+        <!-- Station 4: 绿色广播站 (每次只练 1 题，共 2 题，每题 3 个 P 可选，各自独立录音与 Transcript) -->
+        <section id="station4" class="hidden journal-card p-6 space-y-5">
+          <div>
+            <h2 class="text-xl font-black text-emerald-900">Station 4 · 绿色广播站（Part 5 口试实战）</h2>
+            <p class="text-xs font-bold text-slate-600">一共 2 道题，<strong>每次只专注练习 1 题</strong>。先选一个你想说的观点（P），再开始录音转写并点亮 P / ELA / EVI 三灯！</p>
+          </div>
+
+          <!-- 题目切换按钮（一次只显示 1 题） -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button id="qTab1" onclick="selectOralQ(1)" class="px-4 py-3 rounded-2xl border-2 border-emerald-700 bg-emerald-700 text-white text-left text-xs font-black shadow-sm transition-all">
+              <span class="block text-[10px] text-emerald-200 mb-0.5">第一题 · 独立录音</span>
+              我们可以怎样节约用水？ <span id="qDone1" class="ml-1"></span>
+            </button>
+            <button id="qTab2" onclick="selectOralQ(2)" class="px-4 py-3 rounded-2xl border-2 border-emerald-200 bg-white text-emerald-900 text-left text-xs font-black transition-all hover:border-emerald-500">
+              <span class="block text-[10px] text-slate-500 mb-0.5">第二题 · 独立录音</span>
+              节约用水有什么好处？ <span id="qDone2" class="ml-1"></span>
+            </button>
+          </div>
+
+          <!-- 当前题目主卡片 -->
+          <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="currentQBadge" class="px-2.5 py-1 rounded-full bg-sky-600 text-white text-[11px] font-black">第一题</span>
+              <button onclick="speakCurrentQ()" class="text-xs font-black text-sky-800 hover:underline">
+                <i class="fa-solid fa-volume-high mr-1"></i>朗读题目
+              </button>
+            </div>
+            <h3 id="currentQTitle" class="text-lg md:text-xl font-black text-slate-900">我们可以怎样节约用水？</h3>
+
+            <!-- 3 个 P 供学生选择 -->
+            <div class="space-y-2 pt-1">
+              <p class="text-xs font-black text-sky-900">请选择 1 个观点（P）作为你的回答开头：</p>
+              <div id="pOptionsContainer" class="grid grid-cols-1 gap-2"></div>
+            </div>
+
+            <!-- 选中的 P 示范提示（可收起/展开） -->
+            <details id="hintBox" class="bg-white border border-sky-200 rounded-xl p-3 text-xs">
+              <summary class="font-black text-emerald-800 cursor-pointer"><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i>查看当前观点的 P · ELA · EVI 示范句</summary>
+              <div id="selectedPHint" class="mt-2 space-y-1.5 text-slate-700 leading-relaxed"></div>
+            </details>
+          </div>
+
+          <!-- 旁白原文折叠参考 -->
+          <details class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 text-xs">
+            <summary class="font-black text-emerald-900 cursor-pointer flex items-center justify-between">
+              <span><i class="fa-solid fa-tower-broadcast mr-1"></i>查看旁白原文提示</span>
+              <span class="text-[11px] text-emerald-700 font-bold">点击展开</span>
+            </summary>
+            <p class="text-sm text-slate-800 leading-relaxed mt-2 font-medium">
+              在日常生活中，我们常常会在不知不觉中<span class="bg-amber-200 px-1 rounded font-black">浪费水</span>。其实有很多<span class="bg-emerald-200 px-1 rounded font-black">简单的方法</span>，能帮助我们在家中<span class="bg-emerald-200 px-1 rounded font-black">节省用水</span>。在节省用水方面，每个人都扮演着重要的角色。在节省用水的同时，我们也能<span class="bg-sky-200 px-1 rounded font-black">节省水费</span>。
+            </p>
+          </details>
+
+          <!-- 当前题目专属：录音 + zh-SG 实时转写 + P-ELA-EVI 三灯 -->
+          <div class="bg-emerald-950 text-white rounded-2xl p-5 space-y-3.5 border-2 border-emerald-800 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="recordBtn" onclick="toggleRecording()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black text-xs flex items-center gap-1.5 shadow">
+                  <i class="fa-solid fa-microphone"></i>
+                  <span id="recordBtnText">开始录音 + 转文字（第一题）</span>
+                </button>
+                <button id="playRecordBtn" onclick="playUserRecording()" class="hidden px-3.5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-black text-xs">
+                  <i class="fa-solid fa-circle-play mr-1"></i>听回放
+                </button>
+              </div>
+              <span id="recordStatus" class="text-xs font-bold text-emerald-200">待机中…</span>
+            </div>
+
+            <!-- 三灯检查条：严格 P -> ELA -> EVI -->
+            <div class="grid grid-cols-3 gap-2 text-center text-xs font-black">
+              <div id="lamp-p" class="peel-lamp py-2 rounded-xl bg-emerald-900/70 text-emerald-300/70 border border-emerald-700">
+                <i class="fa-regular fa-circle mr-1"></i>P · 观点
+              </div>
+              <div id="lamp-ela" class="peel-lamp py-2 rounded-xl bg-emerald-900/70 text-emerald-300/70 border border-emerald-700">
+                <i class="fa-regular fa-circle mr-1"></i>ELA · 解释
+              </div>
+              <div id="lamp-evi" class="peel-lamp py-2 rounded-xl bg-emerald-900/70 text-emerald-300/70 border border-emerald-700">
+                <i class="fa-regular fa-circle mr-1"></i>EVI · 例子
+              </div>
+            </div>
+
+            <!-- 实时转写显示 -->
+            <div class="bg-slate-950/90 rounded-xl p-3.5 border border-emerald-800 space-y-1">
+              <div class="flex items-center justify-between">
+                <span id="transcriptLabel" class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">第一题 Live Transcript · 语音转写</span>
+                <span id="saveTranscriptStatus" class="text-[11px] font-bold text-emerald-300"></span>
+              </div>
+              <p id="transcriptDisplay" class="text-sm text-emerald-50 min-h-[44px] leading-relaxed whitespace-pre-wrap">点击「开始录音 + 转文字」后，你说的话会实时显示在这里（建议 Chrome / Edge），并自动点亮 P / ELA / EVI 三灯！</p>
+            </div>
+          </div>
+
+          <!-- 30 秒口试倒计时 -->
+          <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="text-sm font-black text-amber-900"><i class="fa-regular fa-clock mr-1"></i>30 秒口试倒计时器</p>
+              <p id="timerSubText" class="text-xs font-bold text-amber-800/80">正在练习第一题：我们可以怎样节约用水？</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="oralTimerText" class="text-2xl font-black text-emerald-800 w-14 text-center">30s</span>
+              <button id="oralTimerBtn" onclick="toggleOralTimer()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs">开始计时</button>
+              <button onclick="resetOralTimer()" class="px-3 py-2 rounded-xl bg-white border border-amber-300 text-amber-900 font-black text-xs">重置</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+            <button onclick="goStation(3)" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-black text-xs hover:bg-slate-200"><i class="fa-solid fa-arrow-left mr-1"></i>返回上一关</button>
+            <div class="flex items-center gap-2">
+              <button id="nextQBtn" onclick="selectOralQ(2)" class="px-5 py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-black text-sm shadow-sm">
+                去练第二题 <i class="fa-solid fa-arrow-right ml-1"></i>
+              </button>
+              <button onclick="submitAll()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-amber-500 text-white font-black text-sm shadow-md hover:brightness-105">
+                <i class="fa-solid fa-paper-plane mr-1.5"></i>完成全部挑战
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- 结算页 -->
+    <section id="resultScreen" class="hidden journal-card p-7 md:p-9 text-center max-w-xl mx-auto my-6 space-y-5">
+      <div class="tape-badge">MISSION COMPLETE</div>
+      <div class="text-6xl">🌳🌸</div>
+      <h2 class="text-2xl font-black text-emerald-950">恭喜！你的环保成长树开花了！</h2>
+      <p class="text-xs font-bold text-slate-600">成绩已实时同步至 Supabase（<code>topic_5_eco_oral</code>）。</p>
+      <div class="grid grid-cols-3 gap-2.5 text-center">
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+          <span class="text-[11px] font-bold text-slate-600 block">Station 1</span>
+          <span id="resS1" class="text-lg font-black text-emerald-700">0</span>
+        </div>
+        <div class="bg-sky-50 border border-sky-200 rounded-xl p-3">
+          <span class="text-[11px] font-bold text-slate-600 block">Station 2</span>
+          <span id="resS2" class="text-lg font-black text-sky-700">0</span>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3">
+          <span class="text-[11px] font-bold text-slate-600 block">Station 3</span>
+          <span id="resS3" class="text-lg font-black text-amber-700">0</span>
+        </div>
+      </div>
+      <div class="bg-gradient-to-r from-emerald-50 to-amber-50 border-2 border-emerald-300 rounded-2xl p-4">
+        <span class="text-xs font-bold text-emerald-800 block">总绿叶分</span>
+        <span id="resTotal" class="text-3xl font-black text-emerald-900">0</span>
+      </div>
+
+      <details class="bg-sky-50 border border-sky-200 rounded-2xl p-4 text-left">
+        <summary class="text-xs font-black text-sky-800 cursor-pointer"><i class="fa-solid fa-lightbulb mr-1"></i>点击查看：Part 5 老师参考答案</summary>
+        <p class="text-xs text-slate-700 leading-relaxed mt-2">
+          我们可以刷牙时关掉水龙头，也可以缩短冲凉时间。因为这样能少用水，还能节省水费。
+        </p>
+      </details>
+
+      <div class="bg-white border border-emerald-200 rounded-2xl p-4 text-left space-y-2">
+        <div class="flex items-center justify-between">
+          <h3 class="font-black text-xs text-emerald-900"><i class="fa-solid fa-crown text-amber-500 mr-1"></i>全班提交榜 (Top 5)</h3>
+          <button onclick="loadOralLeaderboard()" class="text-[11px] font-bold text-emerald-700 hover:underline">刷新</button>
+        </div>
+        <div id="oralLeaderboard" class="text-xs font-bold text-slate-700 space-y-1.5">正在读取成绩…</div>
+      </div>
+
+      <button onclick="location.reload()" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm">
+        再练一遍
+      </button>
+    </section>
+
+  </main>
+
+  <footer class="text-center py-3 text-xs font-bold text-emerald-800/60">
+    口试话题五：环保与节约资源 · 阳光生态手账 (`topic_5_eco_oral`)
+  </footer>
+
+  <script>
+    const SUPABASE_URL = "https://pagamogrzvsbavliewyf.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_E5QWgPbpPZmFmfJSa02_rw_gU8qANpi";
+    const SUPABASE_TABLE = "topic_5_eco_oral";
+
+    let sessionId = "", studentName = "环保小卫士", currentStation = 1;
+    let s1Score = 0, s2Score = 0, s3Score = 0, s4Completed = false;
+    let isRecording = false, mediaRecorder = null, audioChunks = [], userAudio = null, recognition = null;
+    let activeQ = 1, activePIdx = 0;
+    let finalTranscript = "", interimTranscript = "", finalTranscriptText = "";
+    let qData = {
+      1: { transcript: "", audio: null, lamps: { p: false, ela: false, evi: false }, pIdx: 0 },
+      2: { transcript: "", audio: null, lamps: { p: false, ela: false, evi: false }, pIdx: 0 }
+    };
+    let lamps = { p: false, ela: false, evi: false };
+
+    const ORAL_QS = {
+      1: {
+        badge: "第一题",
+        title: "我们可以怎样节约用水？",
+        ps: [
+          {
+            label: "P1 · 刷牙时关掉水龙头",
+            p: "刷牙时，我们应该关掉水龙头。",
+            ela: "因为如果水一直流，就会浪费很多水。用水时才打开水龙头，就可以节约用水。",
+            evi: "例如，以前我刷牙时一直开着水龙头。后来我刷牙时先关掉，需要水时才打开，现在每天都能少用一些水。"
+          },
+          {
+            label: "P2 · 缩短冲凉时间",
+            p: "我们可以缩短冲凉时间，减少用水。",
+            ela: "因为冲凉时间越长，用的水越多。冲凉快一点，就能少用水。",
+            evi: "例如，以前我冲凉要二十分钟。后来我用计时器提醒自己，缩短到十分钟，用水少了很多。"
+          },
+          {
+            label: "P3 · 用洗菜水浇花 / 重复用水",
+            p: "我们可以重复利用洗菜或洗米的水来浇花。",
+            ela: "因为这些水虽然不能喝，但还可以用来浇花或冲厕所，就不会白白浪费。",
+            evi: "例如，妈妈每天洗完菜后，会把水留下来浇阳台上的花草，既环保又节水。"
+          }
+        ]
+      },
+      2: {
+        badge: "第二题",
+        title: "节约用水有什么好处？",
+        ps: [
+          {
+            label: "P1 · 节省水费",
+            p: "节约用水可以帮助我们节省水费。",
+            ela: "因为家里用的水少了，每个月要付的水费也会跟着减少，减轻家庭负担。",
+            evi: "例如，我们家开始注意关紧水龙头和缩短冲凉时间后，上个月的水费比以前少了不少。"
+          },
+          {
+            label: "P2 · 保护环境与水资源",
+            p: "节约用水可以保护环境，珍惜宝贵的水资源。",
+            ela: "因为干净的水资源非常有限，如果我们常常浪费水，以后可能会面临缺水的问题。",
+            evi: "例如，学校在环保周教我们节约用水的方法，让我明白每个人都应该保护水资源。"
+          },
+          {
+            label: "P3 · 养成环保好习惯",
+            p: "节约用水可以让我们养成环保的好习惯。",
+            ela: "因为从小事做起，我们会越来越关注环保，也会把这些好习惯带给家人和朋友。",
+            evi: "例如，我养成了随手关水龙头的习惯，还提醒弟弟刷牙时不要一直开着水。"
+          }
+        ]
+      }
+    };
+    const ECO_KEYWORDS = {
+      p: ["节约", "节水", "水龙头", "冲凉", "光盘", "打包", "纸张", "回收", "塑料袋", "购物袋", "环保"],
+      ela: ["因为", "如果", "这样", "浪费", "水费", "减少", "垃圾", "剩饭", "吃完", "习惯", "有趣"],
+      evi_trigger: ["例如", "比如", "以前", "后来", "现在", "有一次", "昨天", "去年", "上个月", "每天", "学校", "食堂"],
+      evi_detail: ["刷牙", "冲凉", "妈妈", "朋友", "同学", "背包", "回收箱", "捡垃圾", "关掉", "自带", "吃得完", "水费"]
+    };
+
+    function getTotalScore() { return s1Score + s2Score + s3Score + (s4Completed ? 40 : 0); }
+
+    async function upsertOral(isCompleted = false) {
+      if (!sessionId) return;
+      const total = getTotalScore();
+      document.getElementById("scoreDisplay").textContent = total;
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?on_conflict=session_id`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_KEY,
+            "Authorization": `Bearer ${SUPABASE_KEY}`,
+            "Prefer": "resolution=merge-duplicates,return=minimal"
+          },
+          body: JSON.stringify({
+            session_id: sessionId,
+            student_name: studentName,
+            current_station: currentStation,
+            s1_score: s1Score,
+            s2_score: s2Score,
+            s3_score: s3Score,
+            s4_completed: s4Completed,
+            transcript: `【第一题】${qData[1].transcript || "（未录）"}
+【第二题】${qData[2].transcript || "（未录）"}`,
+            transcript_q1: qData[1].transcript,
+            transcript_q2: qData[2].transcript,
+            peel_p: lamps.p,
+            peel_ela: lamps.ela,
+            peel_evi: lamps.evi,
+            total_score: total,
+            is_completed: isCompleted,
+            updated_at: new Date().toISOString()
+          })
+        });
+        document.getElementById("uploadStatus").textContent = res.ok ? "✅ 已同步" : "⚠️ 请先建表";
+      } catch (e) {
+        document.getElementById("uploadStatus").textContent = "⚠️ 离线模式";
+      }
+    }
+
+    const VOCAB = [
+      { zh: "水龙头", py: "shuǐ lóng tóu", en: "tap", icon: "🚰" },
+      { zh: "冲凉", py: "chōng liáng", en: "shower", icon: "🚿" },
+      { zh: "节约", py: "jié yuē", en: "save", icon: "💧" },
+      { zh: "浪费", py: "làng fèi", en: "waste", icon: "⚠️" },
+      { zh: "水费", py: "shuǐ fèi", en: "water bill", icon: "💵" },
+      { zh: "食物", py: "shí wù", en: "food", icon: "🍚" },
+      { zh: "打包", py: "dǎ bāo", en: "pack leftovers", icon: "🥡" },
+      { zh: "纸张", py: "zhǐ zhāng", en: "paper", icon: "📄" },
+      { zh: "垃圾", py: "lā jī", en: "rubbish", icon: "🗑️" },
+      { zh: "回收", py: "huí shōu", en: "recycle", icon: "♻️" },
+      { zh: "塑料袋", py: "sù liào dài", en: "plastic bag", icon: "🛍️" },
+      { zh: "环保", py: "huán bǎo", en: "eco-friendly", icon: "🌿" }
+    ];
+
+    const PHRASE_QUIZ = [
+      { en: "Turn off the tap", ans: "关掉水龙头", opts: ["关掉水龙头", "回收纸张", "光盘行动"] },
+      { en: "Take shorter showers", ans: "缩短冲凉时间", opts: ["节省水费", "缩短冲凉时间", "自带购物袋"] },
+      { en: "Clean Plate Campaign", ans: "光盘行动", opts: ["打包剩下的食物", "少用塑料袋", "光盘行动"] },
+      { en: "Bring a shopping bag", ans: "自带购物袋", opts: ["自带购物袋", "回收纸张", "减少食物浪费"] }
+    ];
+
+    const PELA_QUIZ = [
+      {
+        q: "01 节约用水：刷牙时，我们应该关掉水龙头。",
+        ans: "因为如果水一直流，就会浪费很多水。用水时才打开水龙头，就可以节约用水。",
+        opts: [
+          "因为如果水一直流，就会浪费很多水。用水时才打开水龙头，就可以节约用水。",
+          "因为把剩下的食物带回家，下一餐还可以吃，就不会浪费。"
+        ]
+      },
+      {
+        q: "02 减少食物浪费：我们可以参加光盘行动，把食物吃完。",
+        ans: "因为只拿自己吃得完的食物，就不会有太多剩饭，也不会把食物丢掉。",
+        opts: [
+          "因为买东西时可以自带购物袋，就不需要每次拿新的塑料袋，能减少垃圾。",
+          "因为只拿自己吃得完的食物，就不会有太多剩饭，也不会把食物丢掉。"
+        ]
+      },
+      {
+        q: "03 保护环境：我们可以回收纸张。",
+        ans: "因为用过的纸张可以放进回收箱，再变成新的纸，减少垃圾。",
+        opts: [
+          "因为用过的纸张可以放进回收箱，再变成新的纸，减少垃圾。",
+          "因为冲凉时间越长，用的水越多。冲凉快一点，就能少用水。"
+        ]
+      },
+      {
+        q: "04 鼓励朋友：我会邀请朋友一起参加环保活动。",
+        ans: "因为和朋友一起做会比较有趣。我们可以一起捡垃圾、回收纸张，从简单的事情开始。",
+        opts: [
+          "因为如果水一直流，就会浪费很多水。",
+          "因为和朋友一起做会比较有趣。我们可以一起捡垃圾、回收纸张，从简单的事情开始。"
+        ]
+      }
+    ];
+
+    const readSet = new Set(), s1Done = {}, s2Done = {};
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "zh-CN"; u.rate = 0.94; window.speechSynthesis.speak(u);
+    }
+
+    function startOral() {
+      studentName = document.getElementById("studentNameInput").value.trim() || "环保小卫士";
+      document.getElementById("playerBadge").textContent = `${studentName} · 阳光生态手账`;
+      sessionId = `eco-oral-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+      document.getElementById("startScreen").classList.add("hidden");
+      document.getElementById("workspace").classList.remove("hidden");
+      renderStation1();
+      renderStation2();
+      goStation(1);
+      upsertOral(false);
+    }
+
+    function goStation(n) {
+      currentStation = n;
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById(`station${i}`).classList.toggle("hidden", i !== n);
+        const nav = document.getElementById(`navS${i}`);
+        nav.classList.remove("active");
+        if (i === n) nav.classList.add("active");
+        if (i < n) nav.classList.add("done");
+      }
+      const treeStages = [
+        { emoji: "🌱", text: "小嫩芽阶段（25%）", pct: 25 },
+        { emoji: "🌿", text: "抽枝长叶阶段（50%）", pct: 50 },
+        { emoji: "🌳", text: "枝繁叶茂阶段（75%）", pct: 75 },
+        { emoji: "🌳🌸", text: "生态树开花啦！（100%）", pct: 100 }
+      ];
+      const st = treeStages[n - 1];
+      document.getElementById("treeEmoji").textContent = st.emoji;
+      document.getElementById("treeStageText").textContent = st.text;
+      document.getElementById("progressFill").style.width = `${st.pct}%`;
+      upsertOral(false);
+      if (n === 4) selectOralQ(activeQ || 1);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function flipCard(idx, zh, el) {
+      el.classList.toggle("flipped");
+      el.classList.add("learned");
+      readSet.add(idx);
+      document.getElementById("vocabCountPill").textContent = `已翻阅 ${readSet.size} / ${VOCAB.length}`;
+      speakText(zh);
+    }
+
+    function renderStation1() {
+      document.getElementById("vocabGrid").innerHTML = VOCAB.map((v, i) => `
+        <div onclick="flipCard(${i}, '${v.zh}', this)" class="flip-wrap cursor-pointer select-none">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <span class="text-2xl">${v.icon}</span>
+              <span class="text-base font-black text-emerald-950 mt-1">${v.zh}</span>
+            </div>
+            <div class="flip-back">
+              <span class="text-xs font-mono font-black text-amber-900">${v.py}</span>
+              <span class="text-[11px] font-bold text-amber-800 mt-1">${v.en}</span>
+              <span class="text-[10px] text-emerald-700 mt-1"><i class="fa-solid fa-volume-high"></i> 点击再听</span>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("phraseQuizBox").innerHTML = PHRASE_QUIZ.map((q, qi) => `
+        <div class="bg-emerald-50/60 border border-emerald-200 rounded-2xl p-4 space-y-2.5">
+          <p class="text-sm font-black text-emerald-950">${qi + 1}. 哪一个是 “<span class="text-emerald-700">${q.en}</span>”？</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            ${q.opts.map(opt => `
+              <button onclick="answerPhrase(${qi}, '${opt}', this)" class="choice-btn px-3 py-2.5 rounded-xl border-2 border-emerald-200 bg-white text-xs font-black text-slate-800">${opt}</button>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function answerPhrase(qi, chosen, btn) {
+      if (s1Done[qi]) return;
+      if (chosen === PHRASE_QUIZ[qi].ans) {
+        btn.classList.add("ok");
+        s1Done[qi] = true; s1Score += 10;
+        speakText(chosen); upsertOral(false);
+      } else { btn.classList.add("bad"); }
+    }
+
+    function renderStation2() {
+      document.getElementById("pelaBox").innerHTML = PELA_QUIZ.map((item, qi) => `
+        <div class="bg-emerald-50/50 border border-emerald-200 rounded-2xl p-4 space-y-3">
+          <p class="text-sm font-black text-emerald-900">${item.q}</p>
+          <div class="space-y-2">
+            ${item.opts.map(opt => `
+              <button onclick="answerPela(${qi}, '${opt}', this)" class="choice-btn w-full text-left px-4 py-3 rounded-xl border-2 border-emerald-200 bg-white text-xs md:text-sm font-bold text-slate-700 leading-relaxed">${opt}</button>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function answerPela(qi, chosen, btn) {
+      if (s2Done[qi]) return;
+      if (chosen === PELA_QUIZ[qi].ans) {
+        btn.classList.add("ok");
+        s2Done[qi] = true; s2Score += 15;
+        speakText(chosen); upsertOral(false);
+      } else { btn.classList.add("bad"); }
+    }
+
+    function checkEVI() {
+      const pairs = [
+        ["evi1a", "水龙头"], ["evi1b", "关掉水龙头"],
+        ["evi2a", "光盘行动"], ["evi2b", "吃得完"],
+        ["evi3a", "邀请"], ["evi3b", "回收纸张"]
+      ];
+      let ok = 0;
+      pairs.forEach(([id, ans]) => {
+        const el = document.getElementById(id);
+        el.classList.remove("evi-ok", "evi-bad");
+        if (el.value === ans) { ok++; el.classList.add("evi-ok"); }
+        else { el.classList.add("evi-bad"); }
+      });
+      s3Score = ok * 10;
+      const fb = document.getElementById("eviFeedback");
+      fb.className = ok === 6 ? "text-xs font-black text-emerald-700" : "text-xs font-black text-amber-700";
+      fb.textContent = ok === 6 ? "🎉 6/6 全对！+60 绿叶分！" : `目前答对 ${ok}/6，再检查一下标红的空哦！`;
+      upsertOral(false);
+    }
+
+    let oralTimerId = null, oralLeft = 30, oralRunning = false;
+    function toggleOralTimer() {
+      const btn = document.getElementById("oralTimerBtn");
+      if (oralRunning) {
+        clearInterval(oralTimerId); oralRunning = false; btn.textContent = "继续计时";
+      } else {
+        oralRunning = true; btn.textContent = "暂停";
+        oralTimerId = setInterval(() => {
+          oralLeft--;
+          document.getElementById("oralTimerText").textContent = `${oralLeft}s`;
+          if (oralLeft <= 0) {
+            clearInterval(oralTimerId); oralRunning = false; btn.textContent = "时间到!";
+            speakText("30 秒时间到，环保小卫士表现真棒！");
+          }
+        }, 1000);
+      }
+    }
+    function resetOralTimer() {
+      clearInterval(oralTimerId); oralRunning = false; oralLeft = 30;
+      document.getElementById("oralTimerText").textContent = "30s";
+      document.getElementById("oralTimerBtn").textContent = "开始计时";
+    }
+
+
+
+    function selectOralQ(qNum) {
+      if (isRecording) toggleRecording();
+      activeQ = qNum;
+      activePIdx = qData[qNum].pIdx || 0;
+      const info = ORAL_QS[qNum];
+
+      document.getElementById("qTab1").className = qNum === 1
+        ? "px-4 py-3 rounded-2xl border-2 border-emerald-700 bg-emerald-700 text-white text-left text-xs font-black shadow-sm transition-all"
+        : "px-4 py-3 rounded-2xl border-2 border-emerald-200 bg-white text-emerald-900 text-left text-xs font-black transition-all hover:border-emerald-500";
+      document.getElementById("qTab2").className = qNum === 2
+        ? "px-4 py-3 rounded-2xl border-2 border-emerald-700 bg-emerald-700 text-white text-left text-xs font-black shadow-sm transition-all"
+        : "px-4 py-3 rounded-2xl border-2 border-emerald-200 bg-white text-emerald-900 text-left text-xs font-black transition-all hover:border-emerald-500";
+
+      document.getElementById("currentQBadge").textContent = info.badge;
+      document.getElementById("currentQTitle").textContent = info.title;
+      document.getElementById("recordBtnText").textContent = `开始录音 + 转文字（${info.badge}）`;
+      document.getElementById("transcriptLabel").textContent = `${info.badge} Live Transcript · 语音转写`;
+      document.getElementById("timerSubText").textContent = `正在练习${info.badge}：${info.title}`;
+      document.getElementById("nextQBtn").classList.toggle("hidden", qNum === 2);
+
+      renderPOptions();
+      // Restore this question's saved transcript, replay button & lamps
+      const saved = qData[qNum];
+      document.getElementById("transcriptDisplay").textContent = saved.transcript || "点击「开始录音 + 转文字」后，你说的话会实时显示在这里（建议 Chrome / Edge），并自动点亮 P / ELA / EVI 三灯！";
+      document.getElementById("saveTranscriptStatus").textContent = saved.transcript ? "✅ 已保存本题转写" : "";
+      document.getElementById("playRecordBtn").classList.toggle("hidden", !saved.audio);
+      userAudio = saved.audio;
+      lamps = { ...saved.lamps };
+      resetLampsVisualOnly();
+      if (saved.transcript) checkLamps(saved.transcript);
+      resetOralTimer();
+    }
+
+    function speakCurrentQ() {
+      speakText(ORAL_QS[activeQ].title);
+    }
+
+    function renderPOptions() {
+      const ps = ORAL_QS[activeQ].ps;
+      document.getElementById("pOptionsContainer").innerHTML = ps.map((item, i) => `
+        <button onclick="pickP(${i})" class="text-left px-3.5 py-2.5 rounded-xl border-2 text-xs font-black transition-all ${i === activePIdx ? 'border-emerald-600 bg-emerald-50 text-emerald-950 shadow-sm' : 'border-sky-200 bg-white text-slate-700 hover:border-emerald-400'}">
+          ${i === activePIdx ? '✅ ' : '○ '}${item.label}：${item.p}
+        </button>
+      `).join("");
+      const cur = ps[activePIdx];
+      document.getElementById("selectedPHint").innerHTML = `
+        <p><span class="font-black text-sky-700">P 观点：</span>${cur.p}</p>
+        <p><span class="font-black text-amber-700">ELA 解释：</span>${cur.ela}</p>
+        <p><span class="font-black text-emerald-700">EVI 例子：</span>${cur.evi}</p>
+      `;
+    }
+
+    function pickP(i) {
+      activePIdx = i;
+      qData[activeQ].pIdx = i;
+      renderPOptions();
+    }
+
+    function resetLampsVisualOnly() {
+      [["lamp-p", "P · 观点"], ["lamp-ela", "ELA · 解释"], ["lamp-evi", "EVI · 例子"]].forEach(([id, txt]) => {
+        const el = document.getElementById(id);
+        el.className = "peel-lamp py-2 rounded-xl bg-emerald-900/70 text-emerald-300/70 border border-emerald-700";
+        el.innerHTML = `<i class="fa-regular fa-circle mr-1"></i>${txt}`;
+      });
+    }
+
+    function resetLamps() {
+      lamps = { p: false, ela: false, evi: false };
+      [["lamp-p", "P · 观点"], ["lamp-ela", "ELA · 解释"], ["lamp-evi", "EVI · 例子"]].forEach(([id, txt]) => {
+        const el = document.getElementById(id);
+        el.className = "peel-lamp py-2 rounded-xl bg-emerald-900/70 text-emerald-300/70 border border-emerald-700";
+        el.innerHTML = `<i class="fa-regular fa-circle mr-1"></i>${txt}`;
+      });
+    }
+
+    function checkLamps(text) {
+      const light = (k, id, txt, cls) => {
+        lamps[k] = true;
+        const el = document.getElementById(id);
+        el.className = `peel-lamp lit py-2 rounded-xl border ${cls}`;
+        el.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i>${txt}`;
+      };
+      if (ECO_KEYWORDS.p.some(kw => text.includes(kw))) {
+        light("p", "lamp-p", "P · 观点", "bg-sky-600 text-white border-sky-300");
+      }
+      if (ECO_KEYWORDS.ela.some(kw => text.includes(kw))) {
+        light("ela", "lamp-ela", "ELA · 解释", "bg-amber-400 text-slate-950 border-amber-200");
+      }
+      if (ECO_KEYWORDS.evi_trigger.some(kw => text.includes(kw)) && ECO_KEYWORDS.evi_detail.some(kw => text.includes(kw))) {
+        light("evi", "lamp-evi", "EVI · 例子", "bg-emerald-500 text-white border-emerald-200");
+      }
+    }
+
+    async function toggleRecording() {
+      const btn = document.getElementById("recordBtn");
+      const txtEl = document.getElementById("recordBtnText");
+      const statusEl = document.getElementById("recordStatus");
+      const transEl = document.getElementById("transcriptDisplay");
+      const saveEl = document.getElementById("saveTranscriptStatus");
+      const playBtn = document.getElementById("playRecordBtn");
+
+      if (!isRecording) {
+        try {
+          if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+          resetLamps();
+          finalTranscript = ""; interimTranscript = ""; finalTranscriptText = "";
+          transEl.textContent = "🎙️ 正在聆听中…";
+          saveEl.textContent = "";
+
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          mediaRecorder = new MediaRecorder(stream);
+          audioChunks = [];
+          mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
+          mediaRecorder.onstop = async () => {
+            const blob = new Blob(audioChunks, { type: "audio/webm" });
+            userAudio = new Audio(URL.createObjectURL(blob));
+            playBtn.classList.remove("hidden");
+
+            const combined = (finalTranscript + interimTranscript).trim();
+            qData[activeQ].audio = userAudio;
+            if (combined) {
+              finalTranscriptText = combined;
+              qData[activeQ].transcript = combined;
+              checkLamps(combined);
+              qData[activeQ].lamps = { ...lamps };
+              document.getElementById(`qDone${activeQ}`).textContent = "✅";
+              s4Completed = true;
+              saveEl.textContent = "⏳ 保存中…";
+              await upsertOral(false);
+              saveEl.textContent = `✅ 已保存${ORAL_QS[activeQ].badge}转写与三灯结果`;
+            }
+          };
+          mediaRecorder.start();
+
+          const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (SR) {
+            recognition = new SR();
+            recognition.lang = "zh-SG";
+            recognition.continuous = true;
+            recognition.interimResults = true;
+            recognition.onresult = ev => {
+              let interim = "";
+              for (let i = ev.resultIndex; i < ev.results.length; i++) {
+                if (ev.results[i].isFinal) finalTranscript += ev.results[i][0].transcript;
+                else interim += ev.results[i][0].transcript;
+              }
+              interimTranscript = interim;
+              const full = finalTranscript + interimTranscript;
+              finalTranscriptText = full;
+              transEl.textContent = full || "🎙️ 正在聆听中…";
+              checkLamps(full);
+            };
+            recognition.start();
+          } else {
+            transEl.textContent = "当前浏览器不支持实时转写（建议 Chrome / Edge），但录音回放仍可使用。";
+          }
+
+          isRecording = true;
+          txtEl.textContent = "停止并保存";
+          btn.className = "px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-black text-xs flex items-center gap-1.5 animate-pulse";
+          statusEl.textContent = "🎙️ 录音转写中…";
+        } catch (err) {
+          alert("无法开启麦克风，请确认网址是 HTTPS（如 GitHub Pages）并允许麦克风权限。");
+        }
+      } else {
+        if (recognition) { try { recognition.stop(); } catch (e) {} }
+        if (mediaRecorder && mediaRecorder.state !== "inactive") {
+          mediaRecorder.stop();
+          mediaRecorder.stream.getTracks().forEach(t => t.stop());
+        }
+        isRecording = false;
+        txtEl.textContent = "重新录音 + 转文字";
+        btn.className = "px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black text-xs flex items-center gap-1.5 shadow";
+        statusEl.textContent = "✅ 录音已完成";
+      }
+    }
+
+    function playUserRecording() {
+      if (userAudio) {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        userAudio.currentTime = 0;
+        userAudio.play();
+      }
+    }
+
+    function submitAll() {
+      s4Completed = true;
+      document.getElementById("workspace").classList.add("hidden");
+      document.getElementById("resultScreen").classList.remove("hidden");
+      document.getElementById("resS1").textContent = s1Score;
+      document.getElementById("resS2").textContent = s2Score;
+      document.getElementById("resS3").textContent = s3Score;
+      document.getElementById("resTotal").textContent = getTotalScore();
+      upsertOral(true).then(() => loadOralLeaderboard());
+    }
+
+    async function loadOralLeaderboard() {
+      const box = document.getElementById("oralLeaderboard");
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?is_completed=eq.true&order=total_score.desc&limit=5`, {
+          headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
+        });
+        const rows = await res.json();
+        if (!Array.isArray(rows) || rows.length === 0) {
+          box.innerHTML = "<p class='text-slate-500'>暂时还没有上榜同学，你就是第一位！</p>";
+          return;
+        }
+        box.innerHTML = rows.map((r, i) => `
+          <div class="flex items-center justify-between bg-emerald-50/70 px-3 py-1.5 rounded-lg border border-emerald-200">
+            <span>${["🥇","🥈","🥉","4️⃣","5️⃣"][i]} ${r.student_name}</span>
+            <span class="font-black text-emerald-800">${r.total_score}</span>
+          </div>
+        `).join("");
+      } catch (e) {
+        box.innerHTML = "<p class='text-rose-600'>读取失败，请确认已建表。</p>";
+      }
+    }
+  </script>
+</body>
+</html>
